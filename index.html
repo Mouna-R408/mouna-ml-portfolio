@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mouna R — Computer Science undergraduate specialising in AI and Machine Learning. Portfolio of machine learning, computer vision and RAG projects." />
+  <meta name="theme-color" content="#090d0b" />
+  <title>Mouna R | Machine Learning Engineer Portfolio</title>
+  <style>
+    :root {
+      --bg: #090d0b;
+      --panel: #111915;
+      --panel-2: #151f19;
+      --green: #1ed760;
+      --green-soft: #a5f3bd;
+      --text: #f3f7f4;
+      --muted: #a4b2a8;
+      --line: rgba(210, 239, 219, .12);
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+    .topbar { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px); background: rgba(9,13,11,.84); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-size: 1rem; font-weight: 800; letter-spacing: -.04em; }
+    .brand span { color: var(--green); }
+    .navlinks { display: flex; gap: 25px; align-items: center; color: var(--muted); font-size: .88rem; }
+    .navlinks a:hover { color: var(--green); }
+    .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 999px; padding: 11px 17px; font-size: .88rem; font-weight: 750; transition: transform .2s, background .2s; }
+    .nav-cta, .button.primary { color: #071109; background: var(--green); }
+    .nav-cta:hover, .button:hover { transform: translateY(-2px); }
+    .hero { min-height: 650px; display: grid; align-items: center; padding: 90px 0 80px; position: relative; overflow: hidden; }
+    .hero:before { content: ""; position: absolute; width: 560px; height: 560px; right: -130px; top: 25px; background: radial-gradient(circle, rgba(30,215,96,.18), transparent 68%); pointer-events: none; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--green-soft); text-transform: uppercase; letter-spacing: .15em; font-size: .72rem; font-weight: 800; }
+    .eyebrow:before { content: ""; width: 24px; height: 1px; background: var(--green); }
+    h1 { font-size: clamp(3.5rem, 8vw, 6.9rem); line-height: .98; letter-spacing: -.075em; margin: 23px 0; max-width: 900px; }
+    h1 span { color: var(--green); }
+    .hero-copy { max-width: 690px; color: var(--muted); font-size: clamp(1.02rem, 2vw, 1.2rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button.secondary { border: 1px solid var(--line); color: var(--text); }
+    .button.secondary:hover { border-color: var(--green); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 48px; color: var(--muted); font-size: .82rem; }
+    .hero-meta strong { color: var(--text); font-weight: 700; }
+    section { padding: 82px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 34px; }
+    .kicker { color: var(--green); text-transform: uppercase; letter-spacing: .15em; font-size: .72rem; font-weight: 800; }
+    h2 { margin: 8px 0 0; font-size: clamp(2rem, 4vw, 3.25rem); letter-spacing: -.055em; line-height: 1.1; }
+    .section-intro { color: var(--muted); max-width: 480px; margin: 0; font-size: .95rem; }
+    .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 55px; }
+    .about-text { color: var(--muted); font-size: 1.04rem; }
+    .about-text strong { color: var(--text); }
+    .focus-card { background: linear-gradient(145deg, #14231a, #101612); border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
+    .focus-card h3 { margin: 0 0 14px; font-size: 1rem; }
+    .focus-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 13px; color: var(--muted); font-size: .9rem; }
+    .focus-list li:before { content: "↗"; color: var(--green); margin-right: 10px; font-weight: 800; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 17px; }
+    .project { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 25px; display: flex; flex-direction: column; min-height: 280px; transition: border-color .2s, transform .2s; }
+    .project:hover { border-color: rgba(30,215,96,.55); transform: translateY(-3px); }
+    .project-top { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+    .project-type { color: var(--green-soft); font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .project-index { color: #627168; font-size: .8rem; font-variant-numeric: tabular-nums; }
+    .project h3 { font-size: 1.3rem; letter-spacing: -.03em; margin: 19px 0 9px; }
+    .project p { color: var(--muted); font-size: .9rem; margin: 0 0 20px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
+    .tag { border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px; color: #c5d2c9; font-size: .7rem; }
+    .metric { display: inline-block; color: var(--green); font-weight: 800; font-size: .85rem; margin-top: 3px; }
+    .experience-card, .education-card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+    .experience-row { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
+    .experience-card h3, .education-card h3 { margin: 0; font-size: 1.25rem; }
+    .subline { color: var(--green-soft); font-size: .9rem; margin-top: 4px; }
+    .date { color: var(--muted); white-space: nowrap; font-size: .83rem; }
+    .experience-card ul { color: var(--muted); padding-left: 20px; margin: 22px 0 0; }
+    .experience-card li { padding: 4px 0; }
+    .education-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
+    .education-card p { color: var(--muted); margin: 8px 0 0; font-size: .9rem; }
+    .education-card .degree { color: var(--text); font-weight: 650; }
+    .skill-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .skill-box { padding: 22px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
+    .skill-box h3 { font-size: .95rem; margin: 0 0 14px; }
+    .skill-box p { color: var(--muted); margin: 0; font-size: .86rem; line-height: 1.9; }
+    .closing { background: radial-gradient(ellipse at 50% 100%, rgba(30,215,96,.12), transparent 60%); text-align: center; padding: 100px 0; }
+    .closing h2 { max-width: 760px; margin: 10px auto 18px; }
+    .closing p { color: var(--muted); max-width: 590px; margin: 0 auto 28px; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: .8rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a:hover { color: var(--green); }
+    @media (max-width: 760px) {
+      .navlinks { display: none; }
+      .hero { min-height: 570px; padding: 75px 0; }
+      .about-grid, .project-grid, .education-grid, .skill-groups { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+      .section-intro { margin-top: 15px; }
+      .experience-row { display: block; }
+      .date { display: block; margin-top: 8px; }
+      section { padding: 65px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *:before, *:after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Mouna R home">MOUNA<span>.</span></a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a>
+      </nav>
+      <a class="nav-cta" href="https://github.com/Mouna-R408" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home" style="border-top:0">
+      <div class="wrap">
+        <div class="eyebrow">Machine Learning · AI · Software</div>
+        <h1>Building useful<br><span>intelligence.</span></h1>
+        <p class="hero-copy">I'm Mouna R, a Computer Science undergraduate specialising in Artificial Intelligence and Machine Learning. I build practical projects across machine learning, computer vision and retrieval-augmented generation, with a focus on turning technical ideas into useful applications.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">Explore projects <span>↓</span></a>
+          <a class="button secondary" href="https://github.com/Mouna-R408" target="_blank" rel="noopener noreferrer">View GitHub ↗</a>
+        </div>
+        <div class="hero-meta">
+          <span><strong>Based in</strong> Bengaluru, India</span>
+          <span><strong>Education</strong> B.Tech CSE — AIML</span>
+          <span><strong>Graduation</strong> Expected 2027</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">01 / About</div><h2>Curiosity, applied.</h2></div>
+          <p class="section-intro">An engineering mindset, grounded in experimentation, implementation and continuous learning.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>My interests sit at the intersection of <strong>machine learning, generative AI and software engineering</strong>. I enjoy understanding how models work, evaluating their outputs and building end-to-end prototypes around them.</p>
+            <p>My academic and independent work includes predictive modelling, image-based classification and a retrieval-augmented PDF chatbot. I am currently strengthening my foundations in Python, data structures and algorithms, model evaluation and production-oriented ML development.</p>
+            <p>I am interested in machine learning engineering opportunities where I can contribute to reliable, measurable user-facing systems and learn from experienced engineering teams.</p>
+          </div>
+          <aside class="focus-card">
+            <h3>Current engineering focus</h3>
+            <ul class="focus-list">
+              <li>Applied machine learning and model evaluation</li>
+              <li>Retrieval-augmented generation and vector search</li>
+              <li>Computer vision and deep learning</li>
+              <li>Python, data structures and software fundamentals</li>
+              <li>Building reproducible, well-documented projects</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">02 / Selected work</div><h2>Projects with purpose.</h2></div>
+          <p class="section-intro">A selection of academic and practical projects. Each project should be linked to its own public repository and verified results before applications are submitted.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project">
+            <div class="project-top"><span class="project-type">Generative AI · RAG</span><span class="project-index">01</span></div>
+            <h3>AI PDF Chatbot</h3>
+            <p>Built a retrieval-augmented question-answering workflow for PDF documents, using semantic embeddings and vector similarity search to retrieve relevant context for responses.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">LangChain</span><span class="tag">FAISS</span><span class="tag">Sentence Transformers</span><span class="tag">Hugging Face</span></div>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-type">Deep Learning · Computer Vision</span><span class="project-index">02</span></div>
+            <h3>Brain Tumor Classification</h3>
+            <p>Developed a CNN-based image classification project using 128 × 128 input images and a validation split to evaluate model performance.</p>
+            <span class="metric">84.31% validation accuracy</span>
+            <div class="tags"><span class="tag">Python</span><span class="tag">CNN</span><span class="tag">TensorFlow / Keras</span><span class="tag">Image Processing</span></div>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-type">Predictive Modelling · ML</span><span class="project-index">03</span></div>
+            <h3>Delivery Delay Prediction</h3>
+            <p>Applied a Random Forest model to predict delivery delays, using a supervised learning workflow and accuracy-based evaluation.</p>
+            <span class="metric">81% model accuracy</span>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Random Forest</span><span class="tag">Pandas</span></div>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-type">Computer Vision · Classification</span><span class="project-index">04</span></div>
+            <h3>Leaf Disease Detection</h3>
+            <p>Explored image-based plant disease classification with image processing and traditional machine learning classifiers.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">SVM</span><span class="tag">Decision Tree</span></div>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-type">Applied AI · Web Application</span><span class="project-index">05</span></div>
+            <h3>Smart Shiksha AI Tutor</h3>
+            <p>Worked on an AI-assisted learning application combining machine learning and NLP components with a web application stack.</p>
+            <div class="tags"><span class="tag">Flask</span><span class="tag">PostgreSQL</span><span class="tag">ML / NLP</span><span class="tag">React</span></div>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-type">Data Science · Regression</span><span class="project-index">06</span></div>
+            <h3>Salary Prediction</h3>
+            <p>Built a salary prediction workflow using regression models, with data preprocessing, exploratory analysis and feature engineering.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Linear Regression</span><span class="tag">Random Forest</span><span class="tag">Scikit-learn</span></div>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-type">Data Analytics</span><span class="project-index">07</span></div>
+            <h3>Credit Card Transaction Analysis</h3>
+            <p>Analysed transaction data using SAS, SQL and Excel, focusing on data preparation and analytical exploration.</p>
+            <div class="tags"><span class="tag">SAS</span><span class="tag">SQL</span><span class="tag">Excel</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">03 / Experience</div><h2>Learning through delivery.</h2></div>
+          <p class="section-intro">Practical exposure to data preparation, analysis and reporting workflows.</p>
+        </div>
+        <article class="experience-card">
+          <div class="experience-row">
+            <div>
+              <h3>Data Analyst Intern</h3>
+              <div class="subline">Airkrit India / Edulyt · Remote</div>
+            </div>
+            <div class="date">May 2026 – September 2026</div>
+          </div>
+          <ul>
+            <li>Wrote and executed SAS programs to support data analysis tasks.</li>
+            <li>Imported data from Excel files and performed data cleaning and preprocessing.</li>
+            <li>Used sorting, filtering, grouping and dataset-combination operations.</li>
+            <li>Generated analytical outputs and checked datasets and results for inconsistencies.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">04 / Technical toolkit</div><h2>Tools I work with.</h2></div>
+          <p class="section-intro">A working toolkit across programming, machine learning, data and application development.</p>
+        </div>
+        <div class="skill-groups">
+          <div class="skill-box"><h3>Programming & foundations</h3><p>Python · C++ · SQL · Data Structures & Algorithms · OOP · DBMS · Operating Systems</p></div>
+          <div class="skill-box"><h3>Machine learning & AI</h3><p>Machine Learning · Deep Learning · Computer Vision · NLP · TensorFlow · PyTorch · Keras · Scikit-learn · OpenCV</p></div>
+          <div class="skill-box"><h3>Generative AI & retrieval</h3><p>RAG · LangChain · Hugging Face · Sentence Transformers · Prompt Engineering · FAISS · ChromaDB</p></div>
+          <div class="skill-box"><h3>Data & databases</h3><p>Pandas · NumPy · NLTK · SAS · PostgreSQL · Oracle · Firebase</p></div>
+          <div class="skill-box"><h3>Application development</h3><p>Flask · FastAPI · Node.js · Express.js · HTML · CSS · React</p></div>
+          <div class="skill-box"><h3>Developer tools</h3><p>Git · GitHub · VS Code · Google Colab · Jupyter Notebook</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">05 / Education</div><h2>Academic foundation.</h2></div>
+        </div>
+        <div class="education-grid">
+          <article class="education-card">
+            <h3>Alliance University</h3>
+            <p class="degree">B.Tech — Computer Science and Engineering (AI & ML)</p>
+            <p>2023 – 2027 (Expected)</p>
+            <p>CGPA: 8.3 / 10</p>
+          </article>
+          <article class="education-card">
+            <h3>Narayana PU College</h3>
+            <p class="degree">Pre-University Education</p>
+            <p>2021 – 2023</p>
+            <p>Score: 85.6%</p>
+          </article>
+          <article class="education-card">
+            <h3>Anekal Public School</h3>
+            <p class="degree">Secondary Education</p>
+            <p>2020 – 2021</p>
+            <p>Score: 88.8%</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="contact">
+      <div class="wrap">
+        <div class="kicker">06 / Connect</div>
+        <h2>Interested in building intelligent products that matter.</h2>
+        <p>I’m open to machine learning, AI engineering and software engineering opportunities where I can contribute, learn and grow through real engineering work.</p>
+        <a class="button primary" href="https://github.com/Mouna-R408" target="_blank" rel="noopener noreferrer">Explore my GitHub ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Mouna R · Built with focus.</span>
+      <div class="footer-links"><a href="https://github.com/Mouna-R408" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="#home">Back to top ↑</a></div>
+    </div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
